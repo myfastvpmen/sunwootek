@@ -12,6 +12,7 @@ test('Korean home page', () => {
   expect(screen.getByRole('link', { name: 'leejungwoo@sunwootek.com' }).getAttribute('href')).toMatch(/^mailto:leejungwoo@sunwootek\.com\?subject=/);
   expect(screen.getByText('해외 항공 공급사')).toBeInTheDocument();
   expect(screen.getByText(/Greatmany Center/)).toBeInTheDocument();
+  expect(screen.getAllByText('경기도 고양시 일산동구 경의로 25-37 201동 937호').length).toBeGreaterThan(0);
 });
 
 test('English home page', () => {

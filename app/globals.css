@@ -112,3 +112,7 @@ article+article{border-left:0;border-top:1px solid var(--line)}}
 #contact .checks{margin-top:10px}
 @media(max-width:850px){.audience{grid-template-columns:1fr}}
 @media(max-width:660px){.factsInner{grid-template-columns:1fr}.factsInner>div{padding:14px 0}.factsInner>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.15)}.audience>div{padding:22px 18px}.lead{margin-top:-10px}}
+.primaryOffice{padding:12px 14px;margin-bottom:4px;background:#fff;border-left:3px solid var(--accent);color:var(--ink)!important}
+.primaryOffice b{display:block;margin-bottom:2px}
+.footInfo{display:flex;flex-direction:column;gap:2px}
+.footInfo span{font-size:.78rem;color:#636f79}

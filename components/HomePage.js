@@ -175,7 +175,7 @@ export default function HomePage({ lang }) {
               </a>
               <ul className="offices">
                 {c.contact.offices.map((o) => (
-                  <li key={o.label}>
+                  <li key={o.label} className={o.primary ? 'primaryOffice' : undefined}>
                     <b>{o.label}</b>
                     {o.address}
                   </li>
@@ -188,7 +188,10 @@ export default function HomePage({ lang }) {
 
       <footer>
         <div className="wrap">
-          <b>SUNWOO TEK CORP.</b>
+          <div className="footInfo">
+            <b>SUNWOO TEK CORP.</b>
+            <span>{c.contact.footerAddress}</span>
+          </div>
           <span>© 2026 SUNWOO TEK CORP.</span>
         </div>
       </footer>
