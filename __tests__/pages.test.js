@@ -9,9 +9,9 @@ test('home renders hero, services and contact', () => {
   expect(screen.getByRole('heading', { level: 1, name: 'SUNWOO TEK' })).toBeInTheDocument();
   expect(screen.getByText('Our Services')).toBeInTheDocument();
   expect(screen.getByText('MRO Providers & After Market Support')).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: 'jaylee@sunwootek.com' })).toHaveAttribute(
+  expect(screen.getByRole('link', { name: 'jay@sunwootek.com' })).toHaveAttribute(
     'href',
-    'mailto:jaylee@sunwootek.com'
+    'mailto:jay@sunwootek.com'
   );
 });
 
