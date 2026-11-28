@@ -1,0 +1,105 @@
+:root {
+  --color-text: #000;
+  --color-muted: #6b6b6b;
+  --color-panel: #efefef;
+  --font-heading: 'Work Sans Variable', 'Work Sans', sans-serif;
+  --font-body: 'Figtree Variable', 'Proxima Nova', 'Helvetica Neue', Arial,
+    sans-serif;
+  --content-width: 1120px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-text);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 300;
+}
+
+p {
+  margin: 0;
+}
+
+main {
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+/* Shared typography, mirroring the original site */
+.h-display {
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.h-section {
+  font-size: 22px;
+  font-weight: 300;
+  line-height: 1.4;
+}
+
+.subtitle {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 300;
+}
+
+.body-copy {
+  font-size: 14px;
+  line-height: 2;
+}
+
+.body-copy p + p {
+  margin-top: 0;
+}
+
+.stack > * + * {
+  margin-top: 28px;
+}
+
+.section-heading {
+  padding: 96px 16px 80px;
+  text-align: center;
+}
+
+.section-heading .subtitle {
+  margin-top: 36px;
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+@media (max-width: 640px) {
+  .h-display {
+    font-size: 32px;
+  }
+
+  .section-heading {
+    padding: 64px 16px 48px;
+  }
+}

@@ -1,70 +1,57 @@
-# Getting Started with Create React App
+# SunwooTek
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+SUNWOOTEK 웹사이트. [Next.js](https://nextjs.org) (App Router) 기반입니다.
 
-## Available Scripts
+## 요구 사항
 
-In the project directory, you can run:
+- Node.js 20.9 이상
+- Yarn 1.x
 
-### `yarn start`
+## 스크립트
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+| 명령 | 설명 |
+|---|---|
+| `yarn dev` | 개발 서버 실행 (http://localhost:3000) |
+| `yarn build` | 프로덕션 빌드 |
+| `yarn start` | 빌드 결과물로 프로덕션 서버 실행 |
+| `yarn lint` | ESLint 검사 |
+| `yarn test` | Jest + React Testing Library 테스트 |
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## 구조
 
-### `yarn test`
+```
+app/
+  layout.js           공통 레이아웃 (헤더, 푸터, 메타데이터)
+  page.js             Home
+  about/page.js       About
+  services/page.js    Services
+  contact/page.js     Contact (지도 포함)
+  globals.css         전역 스타일, 공통 타이포그래피
+  manifest.js         웹 앱 매니페스트 (/manifest.webmanifest)
+components/           SiteHeader, SiteFooter, SplitSection, ContactSection
+lib/site.js           사이트 이름, 메뉴, 연락처 정보 (여기만 고치면 전체 반영)
+public/images/        로고, 사진
+__tests__/            테스트
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+콘텐츠는 기존 Wix 사이트(www.sunwootek.com)에서 옮겨 왔습니다.
+폰트는 Work Sans(제목)와 Figtree(본문)를 `@fontsource`로 자체 호스팅합니다.
 
-### `yarn build`
+## 배포 (GitHub Pages)
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+`master` 브랜치에 push하면 `.github/workflows/deploy.yml`이 실행되어
+린트 → 테스트 → 정적 빌드(`out/`) → GitHub Pages 배포를 순서대로 진행합니다.
+Actions 탭에서 "Deploy to GitHub Pages"를 수동 실행(Run workflow)할 수도 있습니다.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- 주소: https://myfastvpmen.github.io/sunwootek/
+- 최초 1회 설정: 저장소 Settings → Pages → Build and deployment → Source를 **GitHub Actions**로 선택
+- 하위 경로(`/sunwootek`)는 `actions/configure-pages`가 알려 주는 값으로 자동 설정됩니다.
+  나중에 커스텀 도메인을 연결하면 별도 수정 없이 루트(`/`)로 빌드됩니다.
+- `public/` 안의 파일을 코드에서 참조할 때는 `lib/asset.js`의 `asset('/경로')`를 써야
+  하위 경로에서도 깨지지 않습니다.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+로컬에서 Pages와 같은 결과물을 만들려면:
 
-### `yarn eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `yarn build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/sunwootek yarn build   # 결과물: out/
+```
