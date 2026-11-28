@@ -1,7 +1,8 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { asset } from '@/lib/asset';
 import { content, EMAIL } from '@/lib/content';
-import { BrandMark, Icon } from './Icons';
+import { Icon } from './Icons';
 
 function Lines({ lines }) {
   return lines.map((line, i) => (
@@ -20,7 +21,7 @@ export default function HomePage({ lang }) {
       <header>
         <div className="wrap bar">
           <a className="brand" href="#top" aria-label="SUNWOO TEK">
-            <BrandMark />
+            <Image src={asset('/images/sunwoo-tek-logo.png')} alt="" width={40} height={41} priority />
             <span>SUNWOO TEK</span>
           </a>
           <nav>

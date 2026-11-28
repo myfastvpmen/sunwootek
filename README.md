@@ -27,15 +27,15 @@ app/
   page.js          한국어 홈 (/)
   en/page.js       영어 홈 (/en)
   globals.css      스타일
-  icon.svg         파비콘 (로고 마크)
+  favicon.ico      파비콘
   manifest.js      웹 앱 매니페스트
 components/
   HomePage.js      홈 화면 (언어별 내용을 받아 그림)
-  Icons.js         로고 마크, 사업영역 아이콘
+  Icons.js         사업영역 아이콘
 lib/
   content.js       한국어/영어 문구, 이메일, 주소, 전화번호 (문구 수정은 여기서)
   asset.js         public 파일 경로 도우미
-public/images/     hangar.jpg (메인 배경)
+public/images/     sunwoo-tek-logo.png (로고), hangar.jpg (메인 배경)
 __tests__/         테스트
 ```
 

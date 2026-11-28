@@ -41,12 +41,3 @@ const ICONS = {
 export function Icon({ name }) {
   return <svg {...common}>{ICONS[name]}</svg>;
 }
-
-export function BrandMark() {
-  return (
-    <svg viewBox="0 0 52 36" aria-hidden="true">
-      <path fill="#ff682e" d="M0 27 30 4h14L14 27z" />
-      <path fill="currentColor" d="m15 33 27-21h10L25 33z" />
-    </svg>
-  );
-}

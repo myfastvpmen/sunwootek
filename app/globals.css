@@ -8,7 +8,7 @@ a:focus-visible{outline:3px solid #0781d3;outline-offset:4px}
 .bar,.brand,.tools,nav,footer .wrap{display:flex;align-items:center}
 .bar{min-height:76px;gap:42px}
 .brand{gap:9px;font-size:25px;font-weight:850;letter-spacing:-1.2px;white-space:nowrap}
-.brand svg{width:41px;height:34px}
+.brand img{width:40px;height:auto}
 nav{margin-left:auto;gap:34px}
 nav a,.tools{font-weight:650;font-size:.94rem}
 nav a:hover,.lang:hover,.email:hover{color:#b04312}
@@ -54,7 +54,7 @@ article:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(max-width:660px){.wrap{width:90%}
 .bar{flex-wrap:wrap;justify-content:space-between;gap:0;padding-top:9px}
 .brand{font-size:21px}
-.brand svg{width:33px}
+.brand img{width:32px}
 .tools{gap:13px}
 .contactbtn{padding:6px 12px}
 nav{order:3;justify-content:space-between;width:100%;margin:8px 0 0;border-top:1px solid var(--line);padding:7px 0;font-size:.88rem}
