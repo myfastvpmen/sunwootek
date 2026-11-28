@@ -11,7 +11,7 @@ const SERVICES = [
     image: '/images/airport-apron.jpg',
     imageAlt: 'Image by CHUTTERSNAP',
     body: [
-      'We works with both established aerospace players and new market entrants in commercial air transport, business and general aviation. Our independence allows us to offer them objective and insightful market intelligence, born from rigorous analysis and on-the-ground market research.',
+      'We work with both established aerospace players and new market entrants in commercial air transport, business and general aviation. Our independence allows us to offer them objective and insightful market intelligence, born from rigorous analysis and on-the-ground market research.',
       'Working as an integrated unit with our clients’ internal teams, we respond to market forces quickly. Count on us to help you streamline corporate decision making, design forecast models and solution frameworks, create actionable strategic plans–and capture new opportunities.',
     ],
   },
@@ -21,7 +21,7 @@ const SERVICES = [
     image: '/images/aircraft-in-hangar.jpg',
     imageAlt: 'Aircraft in Hangar',
     body: [
-      'Our client-centric engagement model is based on a collaborative approach where senior principals are personally involved on project teams and committed to solving our client’s most complex challenges. We leverages proven project execution methodologies that have been continuously refined over decades of hands-on project management, problem solving, solution development, execution and implementation.',
+      'Our client-centric engagement model is based on a collaborative approach where senior principals are personally involved on project teams and committed to solving our client’s most complex challenges. We leverage proven project execution methodologies that have been continuously refined over decades of hands-on project management, problem solving, solution development, execution and implementation.',
     ],
   },
   {
@@ -45,7 +45,7 @@ export default function Home() {
         priority
       >
         <h1 className={styles.heroTitle}>SUNWOO TEK</h1>
-        <p className={`subtitle ${styles.heroSubtitle}`}>Avation Consulting</p>
+        <p className={`subtitle ${styles.heroSubtitle}`}>Aviation Consulting</p>
         <p className={styles.heroText}>
           {SITE_DESCRIPTION.replace('aircraft product', 'product')}
         </p>
