@@ -37,6 +37,21 @@ __tests__/            테스트
 콘텐츠는 기존 Wix 사이트(www.sunwootek.com)에서 옮겨 왔습니다.
 폰트는 Work Sans(제목)와 Figtree(본문)를 `@fontsource`로 자체 호스팅합니다.
 
-## 배포
+## 배포 (GitHub Pages)
 
-Vercel에 저장소를 연결하면 Next.js 프로젝트로 자동 인식되어 배포됩니다.
+`master` 브랜치에 push하면 `.github/workflows/deploy.yml`이 실행되어
+린트 → 테스트 → 정적 빌드(`out/`) → GitHub Pages 배포를 순서대로 진행합니다.
+Actions 탭에서 "Deploy to GitHub Pages"를 수동 실행(Run workflow)할 수도 있습니다.
+
+- 주소: https://myfastvpmen.github.io/sunwootek/
+- 최초 1회 설정: 저장소 Settings → Pages → Build and deployment → Source를 **GitHub Actions**로 선택
+- 하위 경로(`/sunwootek`)는 `actions/configure-pages`가 알려 주는 값으로 자동 설정됩니다.
+  나중에 커스텀 도메인을 연결하면 별도 수정 없이 루트(`/`)로 빌드됩니다.
+- `public/` 안의 파일을 코드에서 참조할 때는 `lib/asset.js`의 `asset('/경로')`를 써야
+  하위 경로에서도 깨지지 않습니다.
+
+로컬에서 Pages와 같은 결과물을 만들려면:
+
+```bash
+GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/sunwootek yarn build   # 결과물: out/
+```

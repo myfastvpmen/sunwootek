@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { NAV_ITEMS, SITE_NAME } from '@/lib/site';
+import { asset } from '@/lib/asset';
 import styles from './SiteHeader.module.css';
 
 export default function SiteHeader() {
@@ -13,7 +14,7 @@ export default function SiteHeader() {
     <header className={styles.header}>
       <Link href="/" className={styles.brand}>
         <Image
-          src="/images/sunwoo-tek-logo.png"
+          src={asset('/images/sunwoo-tek-logo.png')}
           alt="SUNWOO TEK logo"
           width={110}
           height={112}

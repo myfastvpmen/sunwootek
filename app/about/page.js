@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { asset } from '@/lib/asset';
 import styles from './about.module.css';
 
 export const metadata = { title: 'About' };
@@ -8,7 +9,7 @@ export default function About() {
     <main>
       <section className={styles.hero}>
         <Image
-          src="/images/airplane-above-clouds.jpg"
+          src={asset('/images/airplane-above-clouds.jpg')}
           alt="Airplane Above the Clouds"
           fill
           priority

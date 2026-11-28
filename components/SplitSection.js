@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { asset } from '@/lib/asset';
 import styles from './SplitSection.module.css';
 
 /**
@@ -21,7 +22,7 @@ export default function SplitSection({
       </div>
       <div className={styles.media}>
         <Image
-          src={image}
+          src={asset(image)}
           alt={imageAlt}
           fill
           sizes="(max-width: 900px) 100vw, 560px"
