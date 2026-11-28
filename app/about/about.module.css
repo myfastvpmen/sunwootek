@@ -1,0 +1,43 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 760px;
+  padding: 80px 24px;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(70, 110, 140, 0.45);
+}
+
+.content {
+  position: relative;
+  max-width: 800px;
+}
+
+.subtitle {
+  margin-top: 48px;
+}
+
+.text {
+  margin-top: 40px;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.text p + p {
+  margin-top: 28px;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: 0;
+    padding: 72px 20px;
+  }
+}

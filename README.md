@@ -21,14 +21,21 @@ SUNWOOTEK 웹사이트. [Next.js](https://nextjs.org) (App Router) 기반입니�
 
 ```
 app/
-  layout.js         루트 레이아웃, 메타데이터 (title, lang="ko")
-  page.js           메인 페이지
-  page.module.css   메인 페이지 스타일
-  globals.css       전역 스타일
-  manifest.js       웹 앱 매니페스트 (/manifest.webmanifest)
-public/             정적 파일 (favicon, 아이콘, logo.svg, robots.txt)
-__tests__/          테스트
+  layout.js           공통 레이아웃 (헤더, 푸터, 메타데이터)
+  page.js             Home
+  about/page.js       About
+  services/page.js    Services
+  contact/page.js     Contact (지도 포함)
+  globals.css         전역 스타일, 공통 타이포그래피
+  manifest.js         웹 앱 매니페스트 (/manifest.webmanifest)
+components/           SiteHeader, SiteFooter, SplitSection, ContactSection
+lib/site.js           사이트 이름, 메뉴, 연락처 정보 (여기만 고치면 전체 반영)
+public/images/        로고, 사진
+__tests__/            테스트
 ```
+
+콘텐츠는 기존 Wix 사이트(www.sunwootek.com)에서 옮겨 왔습니다.
+폰트는 Work Sans(제목)와 Figtree(본문)를 `@fontsource`로 자체 호스팅합니다.
 
 ## 배포
 
