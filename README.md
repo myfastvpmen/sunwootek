@@ -36,7 +36,9 @@ components/
 lib/
   content.js       한국어/영어 문구, 이메일, 주소, 전화번호 (문구 수정은 여기서)
   asset.js         public 파일 경로 도우미
-public/images/     sunwoo-tek-logo.png (로고), hangar.jpg (메인 배경)
+public/images/     sunwoo-tek-logo.png (로고), hangar.jpg (메인 배경), og-image.jpg (링크 공유 미리보기)
+app/sitemap.js     sitemap.xml 생성 (검색엔진 등록용)
+app/robots.js      robots.txt 생성
 __tests__/         테스트
 ```
 
