@@ -19,23 +19,25 @@ SUNWOOTEK 웹사이트. [Next.js](https://nextjs.org) (App Router) 기반입니�
 
 ## 구조
 
+한 페이지짜리 회사 소개 사이트이며 한국어(`/`)와 영어(`/en`) 두 페이지가 있습니다.
+
 ```
 app/
-  layout.js           공통 레이아웃 (헤더, 푸터, 메타데이터)
-  page.js             Home
-  about/page.js       About
-  services/page.js    Services
-  contact/page.js     Contact (지도 포함)
-  globals.css         전역 스타일, 공통 타이포그래피
-  manifest.js         웹 앱 매니페스트 (/manifest.webmanifest)
-components/           SiteHeader, SiteFooter, SplitSection, ContactSection
-lib/site.js           사이트 이름, 메뉴, 연락처 정보 (여기만 고치면 전체 반영)
-public/images/        로고, 사진
-__tests__/            테스트
+  layout.js        공통 레이아웃
+  page.js          한국어 홈 (/)
+  en/page.js       영어 홈 (/en)
+  globals.css      스타일
+  icon.svg         파비콘 (로고 마크)
+  manifest.js      웹 앱 매니페스트
+components/
+  HomePage.js      홈 화면 (언어별 내용을 받아 그림)
+  Icons.js         로고 마크, 사업영역 아이콘
+lib/
+  content.js       한국어/영어 문구, 이메일, 주소, 전화번호 (문구 수정은 여기서)
+  asset.js         public 파일 경로 도우미
+public/images/     hangar.jpg (메인 배경)
+__tests__/         테스트
 ```
-
-콘텐츠는 기존 Wix 사이트(www.sunwootek.com)에서 옮겨 왔습니다.
-폰트는 Work Sans(제목)와 Figtree(본문)를 `@fontsource`로 자체 호스팅합니다.
 
 ## 배포 (GitHub Pages)
 
