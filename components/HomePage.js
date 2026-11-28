@@ -55,15 +55,32 @@ export default function HomePage({ lang }) {
             <p>
               <Lines lines={c.hero.text} />
             </p>
-            <a className="primary" href="#expertise">
-              {c.hero.cta}
-            </a>
+            <div className="ctas">
+              <a className="primary" href="#expertise">
+                {c.hero.cta}
+              </a>
+              <a className="ghost" href="#contact">
+                {c.hero.secondary}
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="facts" aria-label="SUNWOO TEK">
+          <div className="wrap factsInner">
+            {c.hero.facts.map((f) => (
+              <div key={f.value}>
+                <b>{f.value}</b>
+                <span>{f.label}</span>
+              </div>
+            ))}
           </div>
         </section>
 
         <section id="expertise" className="wrap section">
           <div className="over">OUR EXPERTISE</div>
           <h2>{c.expertise.title}</h2>
+          <p className="lead">{c.expertise.lead}</p>
           <div className="grid">
             {c.expertise.items.map((item) => (
               <article key={item.tag}>
@@ -71,7 +88,32 @@ export default function HomePage({ lang }) {
                 <small>{item.tag}</small>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
+                <ul className="scope">
+                  {item.scope.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
               </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="partners" className="wrap section">
+          <div className="over">WHO WE SERVE</div>
+          <h2>{c.partners.title}</h2>
+          <p className="lead">{c.partners.lead}</p>
+          <div className="audience">
+            {c.partners.groups.map((g) => (
+              <div key={g.tag}>
+                <small>{g.tag}</small>
+                <h3>{g.title}</h3>
+                <p>{g.text}</p>
+                <ul className="checks">
+                  {g.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </section>
@@ -84,7 +126,14 @@ export default function HomePage({ lang }) {
                 <Lines lines={c.about.title} />
               </h2>
             </div>
-            <p>{c.about.text}</p>
+            <div>
+              <p>{c.about.text}</p>
+              <ul className="aboutPoints">
+                {c.about.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -94,8 +143,9 @@ export default function HomePage({ lang }) {
             <h2>{c.approach.title}</h2>
           </div>
           <div className="steps">
-            {c.approach.steps.map((step) => (
+            {c.approach.steps.map((step, i) => (
               <div key={step.title}>
+                <span className="stepNo">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
               </div>
@@ -109,9 +159,18 @@ export default function HomePage({ lang }) {
               <div className="over">CONTACT</div>
               <h2>{c.contact.title}</h2>
               <p>{c.contact.text}</p>
+              <p className="checkTitle">{c.contact.checklistTitle}</p>
+              <ul className="checks">
+                {c.contact.checklist.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
             </div>
             <div className="contactInfo">
-              <a className="email" href={`mailto:${EMAIL}`}>
+              <a
+                className="email"
+                href={`mailto:${EMAIL}?subject=${encodeURIComponent(c.contact.mailSubject)}`}
+              >
                 {EMAIL}
               </a>
               <ul className="offices">

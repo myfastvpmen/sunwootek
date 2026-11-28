@@ -80,3 +80,35 @@ article+article{border-left:0;border-top:1px solid var(--line)}}
 .offices{list-style:none;margin:0;padding:0;color:#495765;font-size:.95rem}
 .offices li+li{margin-top:6px}
 .offices b{color:var(--ink);margin-right:6px}
+
+/* Additions after competitor review */
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+.ctas .primary{margin-top:0}
+.ghost{display:inline-flex;align-items:center;padding:11px 22px;border:1px solid rgba(255,255,255,.7);color:#fff;font-weight:bold}
+.ghost:hover{background:rgba(255,255,255,.12)}
+.facts{background:var(--ink);color:#fff}
+.factsInner{display:grid;grid-template-columns:repeat(3,1fr)}
+.factsInner>div{padding:22px 24px;display:flex;flex-direction:column;gap:2px}
+.factsInner>div+div{border-left:1px solid rgba(255,255,255,.15)}
+.factsInner b{font-size:1.15rem;letter-spacing:-.02em}
+.factsInner span{font-size:.85rem;color:#b9c4cd}
+.lead{margin:-14px 0 30px;max-width:720px;color:#495765;font-size:1.05rem}
+.scope{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--line);font-size:.88rem;color:#33424f}
+.scope li{position:relative;padding-left:14px}
+.scope li+li{margin-top:5px}
+.scope li:before{content:"";position:absolute;left:0;top:.68em;width:6px;height:2px;background:var(--accent)}
+.audience{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.audience>div{border:1px solid var(--line);border-top:3px solid var(--ink);padding:28px 28px 24px}
+.audience h3{margin:6px 0 6px}
+.audience>div>p{margin:0;color:#495765}
+.checks{list-style:none;margin:16px 0 0;padding:0}
+.checks li{position:relative;padding-left:26px;color:#33424f}
+.checks li+li{margin-top:8px}
+.checks li:before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.aboutPoints{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px}
+.aboutPoints li{padding-left:16px;border-left:3px solid var(--accent);color:#fff;font-weight:600}
+.stepNo{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);font-weight:700;font-size:.85rem}
+.checkTitle{margin-top:26px!important;font-weight:700;color:var(--ink)!important}
+#contact .checks{margin-top:10px}
+@media(max-width:850px){.audience{grid-template-columns:1fr}}
+@media(max-width:660px){.factsInner{grid-template-columns:1fr}.factsInner>div{padding:14px 0}.factsInner>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.15)}.audience>div{padding:22px 18px}.lead{margin-top:-10px}}
