@@ -1,8 +1,6 @@
-import HomePage from '@/components/HomePage';
-import { pageMetadata } from '@/lib/content';
+import { redirect } from 'next/navigation';
 
-export const metadata = pageMetadata('en');
-
+// English is now the default page at "/". Keep old /en links working.
 export default function Page() {
-  return <HomePage lang="en" />;
+  redirect('/');
 }

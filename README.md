@@ -19,13 +19,14 @@ SUNWOOTEK 웹사이트. [Next.js](https://nextjs.org) (App Router) 기반입니�
 
 ## 구조
 
-한 페이지짜리 회사 소개 사이트이며 한국어(`/`)와 영어(`/en`) 두 페이지가 있습니다.
+한 페이지짜리 회사 소개 사이트이며 영어(`/`, 기본)와 한국어(`/ko`) 두 페이지가 있습니다. 예전 `/en` 주소는 `/`로 넘어갑니다.
 
 ```
 app/
   layout.js        공통 레이아웃
-  page.js          한국어 홈 (/)
-  en/page.js       영어 홈 (/en)
+  page.js          영어 홈 (/, 기본)
+  ko/page.js       한국어 홈 (/ko)
+  en/page.js       예전 /en 주소 → / 로 이동
   globals.css      스타일
   favicon.ico      파비콘
   manifest.js      웹 앱 매니페스트
@@ -45,7 +46,7 @@ __tests__/         테스트
 린트 → 테스트 → 정적 빌드(`out/`) → GitHub Pages 배포를 순서대로 진행합니다.
 Actions 탭에서 "Deploy to GitHub Pages"를 수동 실행(Run workflow)할 수도 있습니다.
 
-- 주소: https://myfastvpmen.github.io/sunwootek/
+- 주소: https://www.sunwootek.com (커스텀 도메인)
 - 최초 1회 설정: 저장소 Settings → Pages → Build and deployment → Source를 **GitHub Actions**로 선택
 - 하위 경로(`/sunwootek`)는 `actions/configure-pages`가 알려 주는 값으로 자동 설정됩니다.
   나중에 커스텀 도메인을 연결하면 별도 수정 없이 루트(`/`)로 빌드됩니다.
